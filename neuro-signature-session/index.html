@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuro Signature Session · Лена Аронов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --bg-stone: #ebe5d9;
+      --dark: #141413;
+      --dark-soft: #1d1d1b;
+      --ink: #141413;
+      --muted: #5c5a54;
+      --light: #f6f3ec;
+      --light-muted: #9c988e;
+      --bronze: #8e734b;
+      --bronze-light: #b89b6a;
+      --line: rgba(20, 20, 19, 0.14);
+      --line-dark: rgba(246, 243, 236, 0.14);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 72px);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 20px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+
+    /* Hero: Aman space + Peter Attia authority */
+    .hero {
+      padding: clamp(72px, 10vw, 130px) 0 clamp(72px, 9vw, 110px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(40px, 6vw, 96px);
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+
+    .hero h1 {
+      font-size: clamp(58px, 7.8vw, 118px);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--bronze);
+    }
+
+    .hero-lead {
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 17px 36px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid var(--dark);
+      background: var(--dark);
+      color: var(--light);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: transparent;
+      color: var(--dark);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--dark);
+      border-color: var(--line);
+      margin-left: 12px;
+    }
+    .btn-ghost:hover {
+      border-color: var(--dark);
+    }
+
+    /* Authority strip */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .fact {
+      padding: 32px 24px 32px 0;
+      border-right: 1px solid var(--line);
+      padding-left: 24px;
+    }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border-right: none; }
+    .fact strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .fact span {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    @media (max-width: 760px) {
+      .fact { border-right: none; border-bottom: 1px solid var(--line); padding-left: 0; }
+    }
+
+    /* Sections */
+    .section { padding: clamp(80px, 10vw, 130px) 0; }
+    .section-stone { background: var(--bg-stone); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-dark { background: var(--dark); color: var(--light); }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 860px) { .section-head { grid-template-columns: 1fr; } }
+
+    .section-head h2 {
+      font-size: clamp(40px, 4.8vw, 68px);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 440px;
+    }
+
+    /* 4 Pillars: Ruler + Sage + Lover */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .pillar {
+      padding: 40px 32px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .pillar-num {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--bronze);
+      margin-bottom: 20px;
+    }
+    .pillar h3 {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Protocol (Peter Attia style) */
+    .protocol-row {
+      display: grid;
+      grid-template-columns: 0.45fr 0.55fr;
+      gap: 32px;
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .protocol-row:last-child { border-bottom: 1px solid var(--line); }
+    @media (max-width: 760px) { .protocol-row { grid-template-columns: 1fr; gap: 12px; } }
+
+    .protocol-title {
+      display: flex;
+      gap: 20px;
+      align-items: baseline;
+    }
+    .protocol-title span {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--bronze);
+    }
+    .protocol-title h3 { font-size: 30px; }
+    .protocol-row p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Booking */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: center;
+    }
+    @media (max-width: 860px) { .booking-grid { grid-template-columns: 1fr; } }
+
+    .form-box {
+      padding: clamp(32px, 4vw, 52px);
+      border: 1px solid var(--line-dark);
+      background: var(--dark-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bronze-light);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--light);
+      font-family: var(--sans);
+      font-size: 16px;
+      padding: 10px 0;
+      outline: none;
+    }
+    .field input:focus { border-bottom-color: var(--bronze-light); }
+
+    .btn-light {
+      background: var(--light);
+      color: var(--dark);
+      border-color: var(--light);
+      width: 100%;
+    }
+    .btn-light:hover {
+      background: transparent;
+      color: var(--light);
+    }
+
+    .form-ok {
+      display: none;
+      padding: 14px 16px;
+      border: 1px solid var(--bronze-light);
+      font-size: 14px;
+      color: var(--light);
+    }
+
+    footer {
+      background: var(--dark);
+      color: var(--light-muted);
+      border-top: 1px solid var(--line-dark);
+      padding: 36px 0;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Новогодняя строка */
+    .promo {
+      display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 11px 20px; background: var(--dark); color: var(--bronze-light);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .promo s { opacity: .55; }
+
+    /* Кейс: до и после */
+    .ba { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .ba > div { padding: clamp(28px, 3.4vw, 48px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ba .lab { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+    .ba .lab b { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 50px); line-height: 1; }
+    .ba .lab span { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze); }
+    .ba ul { list-style: none; margin: 0; padding: 0; }
+    .ba li { padding: 16px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+    .ba .after { background: var(--dark); color: var(--light); border-color: var(--dark); }
+    .ba .after .lab b, .ba .after .lab span { color: var(--bronze-light); }
+    .ba .after li { border-color: var(--line-dark); color: #d7d3c9; }
+    @media (max-width: 860px) { .ba { grid-template-columns: 1fr; } }
+
+    .case-note { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-left: 1px solid var(--line); margin-top: 0; }
+    .case-note > div { padding: 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .case-note h3 { font-size: 22px; margin-bottom: 10px; }
+    .case-note p { margin: 0; font-size: 15px; color: var(--muted); }
+
+    .pull { margin: clamp(48px,6vw,72px) 0 0; font-family: var(--serif); font-style: italic;
+      font-size: clamp(28px, 3.3vw, 50px); line-height: 1.18; max-width: 1000px; }
+    .pull span { display: block; margin-top: 18px; font-family: var(--sans); font-style: normal;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze); }
+
+    /* Отзыв */
+    .rev { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+    .rev video { width: 100%; aspect-ratio: 9/16; object-fit: cover; background: #000; border: 1px solid var(--line-dark); }
+    .rev-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze-light); }
+    .rev-meta span:last-child { color: var(--light-muted); }
+    .rev-q { font-family: var(--serif); font-style: italic; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.16; margin: 0 0 32px; }
+    .rev-lines { border-top: 1px solid var(--line-dark); padding-top: 28px; display: flex; flex-direction: column; gap: 20px; }
+    .rev-lines p { margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; }
+    .rev-lines p.accent { color: var(--bronze-light); }
+    .rev-sign { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-dark);
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--light-muted); }
+    @media (max-width: 860px) { .rev { grid-template-columns: 1fr; } }
+
+    /* О Лене */
+    .lena { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+    .lena img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 20%; border: 1px solid var(--line); }
+    .bio { border-top: 1px solid var(--line); margin-top: 30px; }
+    .bio > div { display: grid; grid-template-columns: 120px 1fr; gap: 8px 28px; padding: 15px 0;
+      border-bottom: 1px solid var(--line); font-size: 15px; }
+    .bio b { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze); }
+    .bio p { margin: 0; color: var(--muted); }
+    @media (max-width: 860px) { .lena, .bio > div { grid-template-columns: 1fr; } }
+
+    /* Вопросы */
+    .faq { border-top: 1px solid var(--line); }
+    .faq > div { display: grid; grid-template-columns: 0.45fr 0.55fr; gap: 12px 32px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+    .faq h3 { font-size: 26px; line-height: 1.2; }
+    .faq p { margin: 0; color: var(--muted); font-size: 15px; }
+    @media (max-width: 760px) { .faq > div { grid-template-columns: 1fr; } }
+
+    /* Цена */
+    .price { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; margin-top: 30px; }
+    .price b { font-family: var(--serif); font-weight: 400; font-size: clamp(66px, 7vw, 110px); line-height: .9; color: var(--bronze-light); }
+    .price s { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 38px); color: var(--light-muted); }
+  </style>
+</head>
+<body>
+
+  <a class="promo" href="#zapis"><span>Новогоднее предложение</span><s>$499</s><span>$249</span></a>
+
+  <div class="container">
+    <header class="topbar">
+      <span>Diamond Generation</span>
+      <nav class="nav-links">
+        <a href="#method">Метод</a>
+        <a href="#keis">Кейс</a>
+        <a href="#otzyv">Отзыв</a>
+        <a href="#lena">О Лене</a>
+        <a href="#protocol">Протокол</a>
+        <a href="#zapis">Запись</a>
+      </nav>
+      <span>Private Practice</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Лена Аронов · PhD in Neuroscience</div>
+        <h1>Neuro Signature<br><em>Session</em></h1>
+      </div>
+      <div>
+        <p class="hero-lead">Точная нейробиологическая диагностика и 21 день личного сопровождения для тех, кто управляет людьми и капиталом — и хочет вернуть себе вкус к собственной жизни.</p>
+        <p class="hero-sub">Без эзотерики и шаблонов. Одна глубокая сессия, письменный разбор и персональная практика, встроенная в ваш реальный график.</p>
+        <div>
+          <a href="#zapis" class="btn">Запросить сессию</a>
+          <a href="#protocol" class="btn btn-ghost">Протокол</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts">
+      <div class="fact"><strong>PhD</strong><span>Neuroscience</span></div>
+      <div class="fact"><strong>1 800+</strong><span>часов личной практики</span></div>
+      <div class="fact"><strong>21 день</strong><span>закрепления результата</span></div>
+      <div class="fact"><strong>Private</strong><span>полная конфиденциальность</span></div>
+    </section>
+  </div>
+
+  <section id="method" class="section section-stone">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">01 · Методология</div>
+          <h2>Четыре опоры устойчивости</h2>
+        </div>
+        <p>Когда власть и ответственность растут быстрее, чем способность нервной системы восстанавливаться, страдает качество решений и вкус к жизни. Мы работаем со всеми четырьмя контурами одновременно.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-num">I</div>
+          <h3>Физическая</h3>
+          <p>Снятие хронического мышечного и вегетативного напряжения через точечные телесные техники и таппинг. Возвращение телесной лёгкости и глубокого сна.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">II</div>
+          <h3>Ментальная</h3>
+          <p>Демонтаж автоматических сценариев гиперконтроля. Ясность мышления, в которой решения принимаются из расчёта, а не из фоновой тревоги.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">III</div>
+          <h3>Социальная</h3>
+          <p>Перестройка границ в бизнесе и близком круге. Способность делегировать и принимать поддержку без потери авторитета и чувства вины.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">IV</div>
+          <h3>Личная ценность</h3>
+          <p>Возвращение контакта со своими истинными желаниями, эстетикой и правом жить не только из функции «я должен».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="protocol" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 · Протокол работы</div>
+          <h2>Пять этапов формата</h2>
+        </div>
+        <p>Каждый документ и аудиопрактика создаются индивидуально после вашей сессии.</p>
+      </div>
+
+      <div>
+        <div class="protocol-row">
+          <div class="protocol-title"><span>01</span><h3>Диагностический опросник</h3></div>
+          <p>Семь блоков вопросов до встречи. Фиксируем исходную точку по каждой из четырёх опор и формулируем точный запрос.</p>
+        </div>
+        <div class="protocol-row">
+          <div class="protocol-title"><span>02</span><h3>Нейросессия с Леной Аронов</h3></div>
+          <p>Личная работа на уровне нейрофизиологии и убеждений. Находим корень повторяющегося сценария и снимаем телесный зажим.</p>
+        </div>
+        <div class="protocol-row">
+          <div class="protocol-title"><span>03</span><h3>Письменный разбор</h3></div>
+          <p>Аналитический документ по итогам встречи: карта ваших опор, ключевые триггеры и стратегия на ближайшие три недели.</p>
+        </div>
+        <div class="protocol-row">
+          <div class="protocol-title"><span>04</span><h3>Рабочая тетрадь · 21 день</h3></div>
+          <p>55 страниц структурированной практики: ежедневная шкала состояния и короткие точные действия без отрыва от дел.</p>
+        </div>
+        <div class="protocol-row">
+          <div class="protocol-title"><span>05</span><h3>Персональная аудиопрактика</h3></div>
+          <p>Вечерняя запись, собранная из формулировок вашей сессии, для закрепления новых нейронных связей во сне.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="keis" class="section section-stone">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">03 · Кейс · сентябрь 2026</div>
+          <h2>«Держать всё самой»</h2>
+        </div>
+        <p>Одна сессия и 21 день сопровождения. Имя и личные детали клиентки не раскрываются.</p>
+      </div>
+
+      <div class="ba">
+        <div>
+          <div class="lab"><b>До</b><span>Запрос</span></div>
+          <ul>
+            <li>Берёт на себя дела, решения и состояние близкого человека, даже когда сил не осталось</li>
+            <li>Напряжение в груди, тяжесть в руках, усталость, которая не проходит</li>
+            <li>Внутренний голос превращает злость в вину, а усталость называет эгоизмом</li>
+            <li>Не просит о помощи: бережёт силы близких больше, чем свои</li>
+            <li>Чувствует ответственность за чужой путь и чужой исход</li>
+            <li>На вопрос «кто я, кроме той, кто всё решает» ответа нет</li>
+          </ul>
+        </div>
+        <div class="after">
+          <div class="lab"><b>После</b><span>21 день спустя</span></div>
+          <ul>
+            <li>Спокойно говорит: «Я забочусь о нём из любви» — и чувствует, что это правда</li>
+            <li>Тело чаще отпускает, лёгкость в руках и груди возвращается всё легче</li>
+            <li>Слова «мудро» и «немудро» перестают приклеиваться к усталости и желанию передышки</li>
+            <li>Может попросить маму, свекровь или подругу о небольшой конкретной помощи</li>
+            <li>Оставляет каждому его собственный путь и просто остаётся рядом</li>
+            <li>Возвращает себе своё тело, свои желания и себя за пределами роли</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-note">
+        <div><h3>Корень</h3><p>Совсем маленькой она увидела, что маме плохо, и решила, что успокоить её — её задача. Из этого выросли гиперответственность и ощущение, что стоит выпустить что-то из рук, и всё рухнет.</p></div>
+        <div><h3>Что произошло на сессии</h3><p>Напряжение в груди начало отпускать, а в руках появились дрожь и лёгкость: так тело сбрасывает то, что долго держало.</p></div>
+        <div><h3>Что она получила</h3><p>Письменный разбор по четырём опорам, рабочую тетрадь «21 день возвращения к себе» на 55 страниц и медитацию на сон из слов её сессии.</p></div>
+      </div>
+
+      <blockquote class="pull">«Ты уже не та девочка, которая однажды не смогла остаться. Ты — женщина, которая осталась».<span>Из письма Лены Аронов клиентке</span></blockquote>
+    </div>
+  </section>
+
+  <section id="otzyv" class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="color:var(--bronze-light)">04 · Отзыв</div>
+          <h2>Своими словами после работы</h2>
+        </div>
+      </div>
+      <div class="rev">
+        <div>
+          <video src="media/review.mp4" poster="media/poster.jpg" controls playsinline preload="metadata"></video>
+          <div class="rev-meta"><span>Видеоотзыв клиентки</span><span>3 мин 30 сек</span></div>
+        </div>
+        <div>
+          <p class="rev-q">«Эффект был просто вау сразу же после первой сессии»</p>
+          <div class="rev-lines">
+            <p>Пришла с ситуацией, которая вызывала страхи, неуверенность и осуждение себя. Хотела разобраться и разрешить её.</p>
+            <p>«Сразу же мгновенно дали мне возможность отпустить некоторые вещи и по-другому посмотреть на ситуацию».</p>
+            <p>«В дополнение после этой сессии я получила рабочую тетрадь на 21 день с дневником наблюдений и личную медитацию».</p>
+            <p class="accent">«Это просто колоссальный прогресс вперёд. Всем очень рекомендую».</p>
+          </div>
+          <div class="rev-sign">Клиентка Лены Аронов · из видеоотзыва</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lena" class="section">
+    <div class="container lena">
+      <img src="media/lena.jpg" alt="Лена Аронов">
+      <div>
+        <div class="eyebrow">05 · Кто ведёт</div>
+        <h2 style="font-size:clamp(40px,4.8vw,68px); line-height:1.03;">Лена Аронов</h2>
+        <div class="eyebrow" style="margin:16px 0 22px">Neuroscience-coach · PhD in Neuroscience</div>
+        <p style="margin:0; font-size:18px; max-width:620px;">Основательница Diamond Generation и автор методологии «4 Опоры». Более 2000 человек прошли её программы, за плечами более 1800 часов индивидуальной работы.</p>
+        <div class="bio">
+          <div><b>С 2022</b><p>Основательница Diamond Generation: международный консалтинг из США, корпоративное благополучие для государственных учреждений и крупного бизнеса</p></div>
+          <div><b>2013–2022</b><p>Региональный директор Института Адизеса</p></div>
+          <div><b>2005–2013</b><p>Основательница Pulltonic USA, управленческий консалтинг</p></div>
+          <div><b>2000–2005</b><p>Региональный директор по Центральной Азии, Фонд Сороса — Казахстан</p></div>
+          <div><b>2015</b><p>Diamond College, обучение у Майкла Роуча, 34 курса</p></div>
+          <div><b>2026</b><p>Международная сертификация Neuroscience Coach (CMA, IPHM, ICAHP)</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section-stone">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">06 · Вопросы</div>
+          <h2>Ответы до начала работы</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <div><h3>Нужна ли подготовка?</h3><p>Только опросник. Отвечайте своими словами, как есть: правильных ответов нет, и чем честнее ответы, тем точнее разбор и тетрадь.</p></div>
+        <div><h3>Сколько времени занимает тетрадь в день?</h3><p>Решаете вы. На каждое задание отведено полстраницы, их можно делать по одному в течение дня или все вечером.</p></div>
+        <div><h3>Что, если я пропущу день?</h3><p>Догонять не нужно. Вы просто продолжаете со следующего дня.</p></div>
+        <div><h3>Что, если в процессе станет тяжело?</h3><p>В начале тетради есть отдельная страница: как вернуться в тело, короткий круг таппинга и место для телефонов людей, которым можно позвонить.</p></div>
+        <div><h3>Как защищена моя история?</h3><p>Материалы создаются и передаются только вам. Кейсы публикуются без имён и узнаваемых подробностей, отзывы — только с согласия клиента.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zapis" class="section section-dark">
+    <div class="container booking-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--bronze-light)">07 · Новогоднее предложение</div>
+        <h2 style="font-size:clamp(42px, 5vw, 70px); line-height:1.03; margin-bottom:20px;">Войдите в новый год с опорой на себя</h2>
+        <div class="price"><b>$249</b><s>$499</s></div>
+        <p style="color:var(--light-muted); max-width:440px; margin:0 0 32px;">Полный 21-дневный протокол: личная встреча, аналитический разбор, рабочая тетрадь и аудиопрактика.</p>
+        <div style="font-family:var(--serif); font-size:56px; color:var(--bronze-light); line-height:1;">$249</div>
+        <div style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--light-muted); margin-top:8px;">Специальные условия участия</div>
+      </div>
+
+      <form class="form-box" id="bookingForm">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" type="text" required placeholder="Ваше имя">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="phone">Телефон или Telegram</label>
+          <input id="phone" type="tel" required placeholder="+7 000 000 00 00">
+        </div>
+        <button type="submit" class="btn btn-light">Перейти к оплате · $249</button>
+        <div class="form-ok" id="formOk">Запрос принят. Ассистент свяжется с вами для согласования времени.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-row">
+      <span>Diamond Generation</span>
+      <span>Лена Аронов · PhD in Neuroscience</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formOk').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
